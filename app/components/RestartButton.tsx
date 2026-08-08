@@ -1,6 +1,7 @@
 "use client"
 
 import styles from "../styles/restartbutton.module.css";
+import { asset } from "../basePath";
 import { useState, useEffect } from "react";
 
 interface RestartButtonProps {
@@ -14,7 +15,7 @@ export default function RestartButton({ handler }: RestartButtonProps) {
     <div
       className={`${hovered && styles.hovered} ${styles.default}`}
       style={{ 
-        '--graphic-src': `url(/graphics/restart.svg)`,
+        '--graphic-src': `url(${asset("/graphics/restart.svg")})`,
         '--hovered': hovered
       } as React.CSSProperties}
       onClick={handler}

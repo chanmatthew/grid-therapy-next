@@ -1,6 +1,7 @@
 "use client"
 
 import styles from "../styles/settingsbutton.module.css";
+import { asset } from "../basePath";
 
 export default function SettingsButton({ handler }: { handler: () => void }) {
   return (
@@ -12,7 +13,7 @@ export default function SettingsButton({ handler }: { handler: () => void }) {
       <span
         className={styles.icon}
         style={{
-          '--graphic-src': `url(/graphics/settings.svg)`
+          '--graphic-src': `url(${asset("/graphics/settings.svg")})`
         } as React.CSSProperties}
       />
       <span className={styles.label}>Customize</span>

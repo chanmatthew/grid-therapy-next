@@ -1,0 +1,18 @@
+# File: .github/actions/setup-node/action.yml
+name: setup-node
+description: "Setup Node.js - Cache dependencies - Install dependencies"
+runs:
+  using: "composite"
+  steps:
+    # setup-node's own cache stores the npm download cache rather than
+    # node_modules, so `npm ci` still runs and native binaries and postinstall
+    # scripts are never skipped.
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci

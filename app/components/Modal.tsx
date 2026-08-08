@@ -1,6 +1,7 @@
 "use client"
 
 import styles from "../styles/modal.module.css";
+import { asset } from "../basePath";
 import { useEffect } from "react";
 import Mark from "./Mark";
 import type { Level } from "../types";
@@ -36,7 +37,7 @@ export default function Modal({
           <div
             className={styles.headerIcon}
             style={{
-              '--graphic-src': `url(/graphics/results.svg)`
+              '--graphic-src': `url(${asset("/graphics/results.svg")})`
             } as React.CSSProperties}
           />
           <div className={styles.title} id="results-title">Results</div>
@@ -62,7 +63,7 @@ export default function Modal({
             type="button"
             className={styles.startAgain}
             style={{
-              '--graphic-src': `url(/graphics/restart.svg)`
+              '--graphic-src': `url(${asset("/graphics/restart.svg")})`
             } as React.CSSProperties}
             onClick={onStartAgain}
           >
