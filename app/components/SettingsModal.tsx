@@ -2,6 +2,7 @@
 
 import shell from "../styles/modal.module.css";
 import styles from "../styles/settingsmodal.module.css";
+import { asset } from "../basePath";
 import { useEffect } from "react";
 import { MIN_LEVEL_SIDE, MAX_LEVEL_SIDE, clampSide } from "../levelSizes";
 import type { LevelSize } from "../types";
@@ -91,7 +92,7 @@ export default function SettingsModal({
           <div
             className={shell.headerIcon}
             style={{
-              '--graphic-src': `url(/graphics/settings.svg)`
+              '--graphic-src': `url(${asset("/graphics/settings.svg")})`
             } as React.CSSProperties}
           />
           <div className={shell.title} id="settings-title">Customize</div>
