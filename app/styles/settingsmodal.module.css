@@ -1,0 +1,107 @@
+/* The shell (backdrop, panel, header, rows, footer) is shared with the results
+   modal via modal.module.css. Only the size controls live here. */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.size {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.by {
+  font-size: 1.5em;
+  transform: rotate(45deg);
+  color: rgba(0, 0, 0, 0.2);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border-radius: 0.375em;
+  background-color: rgba(200, 189, 171, 0.35);
+}
+
+.step {
+  width: 2em;
+  height: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 0.375em;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 1.25em;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.step:hover:not(:disabled) {
+  background-color: rgba(200, 189, 171, 0.8);
+}
+
+.step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.value {
+  min-width: 2em;
+  text-align: center;
+  font-size: 1.25em;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  padding: 1.25em 2.25em 0;
+  font-size: 1em;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+}
+
+/* Same look as the results modal's button, but side by side and without the
+   leading icon — defined here rather than reusing .startAgain so the two
+   stylesheets never have to fight over which class wins. */
+.actions {
+  display: flex;
+  gap: 1.25em;
+}
+
+.button {
+  /* flex-basis auto rather than 0, so each button starts at the width of its
+     own label and only shares out what is left over — an equal split made the
+     longer label wrap. nowrap keeps it on one line regardless. */
+  flex: 1 1 auto;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5em 1em;
+  border: none;
+  border-radius: 0.375em;
+  background-color: rgba(200, 189, 171, 0.5);
+  font-family: inherit;
+  font-size: 1.5em;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  background-color: rgba(200, 189, 171, 0.8);
+}

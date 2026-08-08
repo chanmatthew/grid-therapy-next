@@ -1,0 +1,40 @@
+/* The icon moved off the button and onto .icon so the label can sit beside it
+   and the whole row stays one clickable target. */
+.default {
+  position: absolute;
+  bottom: -1em;
+  right: -1em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 2em;
+  border: none;
+  background-color: transparent;
+  opacity: 0.4;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.default:hover {
+  opacity: 1;
+}
+
+.icon {
+  width: 1.75em;
+  height: 1.75em;
+  background-image: var(--graphic-src);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.label {
+  font-family: inherit;
+  font-size: 1.25em;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  text-transform: uppercase;
+  /* color: rgba(0, 0, 0, 0.2); */
+  color: #a09789;
+}

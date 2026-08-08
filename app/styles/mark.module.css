@@ -1,0 +1,48 @@
+/* Pass/fail marks. Every dimension is in em, so the caller controls the size
+   with --mark-size (or by setting font-size on the wrapper). */
+
+.cross {
+  font-size: var(--mark-size, 0.55em);
+  position: relative;
+  width: 0.9375em;
+  height: 4.21875em;
+  background-color: #ff6f6f;
+  transform: rotate3d(0, 0, 1, 45deg);
+  border-radius: 0.125em;
+  transition: all 0.2s ease;
+}
+
+.cross::after {
+  content: "";
+  position: absolute;
+  width: 0.9375em;
+  height: 4.21875em;
+  background-color: #ff6f6f;
+  transform: rotate3d(0, 0, 1, 90deg);
+  border-radius: 0.125em;
+  transition: all 0.2s ease;
+}
+
+.checkmark {
+  font-size: var(--mark-size, 0.55em);
+  position: relative;
+  width: 0.9375em;
+  height: 3.75em;
+  background-color: #96d796;
+  transform: rotate3d(0, 0, 1, 35deg);
+  border-radius: 0.125em;
+  transition: all 0.2s ease;
+  margin-left: 1em;
+}
+
+.checkmark::after {
+  content: "";
+  position: absolute;
+  width: 1.875em;
+  height: 0.9375em;
+  background-color: #96d796;
+  border-radius: 0.125em;
+  transition: all 0.2s ease;
+  bottom: 0;
+  right: 0;
+}

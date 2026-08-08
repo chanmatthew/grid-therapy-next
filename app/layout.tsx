@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from 'next/font/local';
+// import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// const geistSans = Geist({
+//   variable: "--font-geist-sans",
+//   subsets: ["latin"],
+// });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// const geistMono = Geist_Mono({
+//   variable: "--font-geist-mono",
+//   subsets: ["latin"],
+// });
+
+// Configure the local variable font
+const robotoVariable = localFont({
+  src: '../public/fonts/Roboto-VariableFont_wdth,wght.ttf', 
+  variable: '--font-roboto', // Defines a CSS variable name
+  weight: '100 900',          // Specifies the range for variable weights
+  display: 'swap',            // Prevents layout shifts during load
 });
 
 export const metadata: Metadata = {
@@ -19,7 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    // <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={robotoVariable.variable}>
       <body>{children}</body>
     </html>
   );

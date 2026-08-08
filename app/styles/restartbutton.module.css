@@ -1,0 +1,36 @@
+.default {
+  position: absolute;
+  background-color: rgba(250, 238, 216, 1);
+  top: 0;
+  right: 1.9em;
+  height: 0.1em;
+  width: 3em;
+  transition: all 0.2s ease;
+  opacity: 0.5;
+  user-select: none;
+}
+
+.hovered {
+  height: 0.5em;
+  opacity: 1;
+}
+
+.default:hover {
+  cursor: pointer;
+}
+
+.default::after {
+  content: "";
+  background-image: var(--graphic-src);
+  background-position: 50% 65%;
+  background-repeat: no-repeat;
+  background-size: 50% 50%;
+  height: 3.75em;
+  width: 100%;
+  user-select: none;
+  position: absolute;
+  background-color: rgba(250, 238, 216, 1);
+  border-bottom-left-radius: 2.4em;
+  border-bottom-right-radius: 2.4em;
+  top: 100%;
+}

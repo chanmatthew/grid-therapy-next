@@ -1,0 +1,36 @@
+.gridItem {
+  /* font-size: 0.625rem;
+  position: relative;
+  border: 0.5em solid rgba(200, 189, 171, 1);
+  background-color: rgba(200, 189, 171, 0.4);
+  margin-left: -0.5em;
+  margin-bottom: -0.5em;
+  transition: all 0.2s ease;
+  touch-action: none; */
+  /* border: 1px solid black; */
+
+  /* --hovered is 0 or 1, set inline by GridItem, and drives both the border
+     width and how far the background is mixed towards the hover colour. */
+  background-color: color-mix(
+    in srgb,
+    rgba(230, 218, 196, 1) calc(var(--hovered, 0) * 100%),
+    rgba(240, 228, 206, 1)
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: calc(var(--cell-size) * 0.075 * var(--hovered, 0)) solid rgba(200, 189, 171, 1);
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.target {
+  position: absolute;
+  background-color: rgba(200, 189, 171, 1);
+  width: calc(var(--cell-size) * 0.6);
+  height: calc(var(--cell-size) * 0.6);
+  border-radius: 50%;
+  opacity: var(--is-shown, 0);
+  transition: opacity 0.2s ease;
+}

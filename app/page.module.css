@@ -1,150 +1,280 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
 .main {
+  position: relative;
+  user-select: none;
+  /* background-color: yellow; */
+
+  /* Single knob for the whole app. Every size below — and in the grid item,
+     mark, restart button and modal stylesheets — is expressed in em, so the
+     breakpoint block at the bottom of this file only has to change this one
+     value. 16px is the desktop size, which is what the layout was built at. */
+  font-size: 8px;
+
+  /* iOS Safari sizes vh against the *large* viewport — the page as it would be
+     with the browser chrome retracted — so 100vh is taller than what is on
+     screen and the app scrolls. dvh tracks the viewport as it actually is. The
+     vh line stays underneath as a fallback for browsers without dvh. */
+  height: 100vh;
+  height: 100dvh;
   display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
   flex-direction: column;
-  align-items: flex-start;
+}
+
+.infoContainer {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 1em;
+  height: 24vh;
+  height: 24dvh;
+
+  /* Keeps the level number and stage boxes from being crushed on short
+     landscape screens, where 20dvh is only a few dozen pixels. */
+  min-height: 6.5em;
+  background-color: rgba(200, 189, 171, 1);
+}
+
+.restartButton {
+  position: absolute;
+}
+
+.levelContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
 }
 
-.intro {
+.levelTitle {
+  font-size: 1.5em;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.2);
+}
+
+.levelWrapper {
+  /* background-color: rgba(0, 0, 0, 0.1); */
+  height: 3.2em;
+  border-radius: 0.25em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.9375em;
+}
+
+.level {
+  /* height: 6.25em; */
+  /* width: 5em; */
+  /* display: flex; */
+  /* align-items: center; */
+  /* justify-content: center; */
+  /* height: 6.25em; */
+  /* width: 5em; */
+  /* display: flex; */
+  /* align-items: center; */
+  /* justify-content: center; */
+  /* margin-top: 20px; */
+  font-size: 3.75em;
+  letter-spacing: 0.0175em;
+  font-weight: 800;
+  color: rgba(250, 238, 216, 1);
+}
+
+.stageContainer {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+.stagesTitle {
+  font-size: 1.5em;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.2);
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
+.attemptsContainer {
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  margin-top: 0.9375em;
 }
 
-.ctas a {
+/* No font-size of its own: the Mark inside sizes itself from --mark-size, and a
+   font-size here would be applied twice over. */
+.stage {
+  background-color: rgba(0, 0, 0, 0.1);
+  height: 3.2em;
+  width: 4em;
+  border-radius: 0.25em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:not(:last-child) {
+    margin-right: 1em;
+  }
+}
+
+/* The checkmark / cross shapes now live in styles/mark.module.css so the stage
+   boxes and the results modal share them. */
+
+.grid {
+  font-size: 0.9rem;
+  display: grid;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 45em;
+  height: 500px;
+  justify-content: center;
+  align-content: center;
+  grid-template: repeat(var(--grid-rows), 5.625em) / repeat(var(--grid-cols), 5.625em);
+  /* grid-template: repeat(20px, 20px) / repeat(20px, 20px); */
+  /* grid-template-columns: auto; */
+  /* padding: 10px; */
+  user-select: none;
+  /* border: 1px solid black; */
+  /* border-radius: 100%; */
+  /* overflow: hidden; */
+}
+
+.centerContent {
+  /* Spacing lives here so both this section and the grid below can read it. */
+  --grid-gap: 0.3125em;
+  --grid-inset: 0.3125em;
+  --grid-edge: 4em;
+
+  /* The grid sizes itself against this section rather than the viewport, so
+     this becomes a size query container and --cell-size is written in cqw/cqh.
+     Container query units measure the *content* box, so --grid-edge is already
+     excluded from them — the grid can never reach the screen edge or the
+     infoContainer. Safe as a size container because neither dimension depends
+     on the contents: the height comes from flex: 1 and the width from the
+     column flex parent stretching it. */
+  container-type: size;
+  padding: var(--grid-edge);
+
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  /* background-color: green; */
+  flex: 1;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.gridContainer {
+  /* background-color: pink; */
+
+  /* --max-rows / --max-cols come from the largest level in LEVEL_SIZES. One
+     square cell size serves every level, and it is whatever makes the largest
+     level exactly fill the section — the two terms are the width the section
+     allows and the height it allows, so min() picks the axis that runs out
+     first and the other is left with slack. Subtracted from each: the tan
+     frame around the grid, and the gaps between cells. */
+  --cell-size: min(
+    (100cqw - 2 * var(--grid-inset) - (var(--max-cols) - 1) * var(--grid-gap)) / var(--max-cols),
+    (100cqh - 2 * var(--grid-inset) - (var(--max-rows) - 1) * var(--grid-gap)) / var(--max-rows)
+  );
+
+  /* No width / height of its own — it shrink-wraps whatever .grid2 comes out
+     as, which is what keeps the two in step on the level with fewer cells. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* background-color: rgba(200, 189, 171, 1); */
+  /* border-radius: 10px solid rgba(200, 189, 171, 1); */
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.grid2 {
+  display: grid;
+  grid-template: repeat(var(--grid-rows), var(--cell-size)) / repeat(var(--grid-cols), var(--cell-size));
+  gap: var(--grid-gap);
+  background-color: rgba(200, 189, 171, 1);
+  padding: var(--grid-inset);
+  border-radius: 0.3125em;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.target {
+  font-size: 0.95rem;
+  position: absolute;
+  height: 3.125em;
+  width: 3.125em;
+  background-color: rgba(200, 189, 171, 1);
+  border-radius: 50%;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
 }
 
-@media (max-width: 600px) {
+/* Breakpoints mirror MIN_WIDTH_BREAKPOINTS in app/enums/breakpoints.js, in the
+   same order. Mobile-first, so each one only raises the base size; BASE_UP (0)
+   is the .main declaration above. Media queries cannot read the JS enum, so if
+   a value changes there it has to be changed here too. */
+
+/* PHONE_PORTRAIT_UP */
+@media (min-width: 320px) {
   .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+    font-size: 9px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+/* POST_IPHONE6_PORTRAIT_UP */
+@media (min-width: 375px) {
+  .main {
+    font-size: 10.5px;
   }
 }
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+/* POST_IPHONE6_PLUS_PORTRAIT_UP */
+@media (min-width: 414px) {
+  .main {
+    font-size: 11.5px;
+  }
+}
+
+/* PHONE_LANDSCAPE_UP */
+@media (min-width: 480px) {
+  .main {
+    font-size: 13px;
+  }
+}
+
+/* SMALL_DEVICES_LANDSCAPE_UP */
+@media (min-width: 576px) {
+  .main {
+    font-size: 13.5px;
+  }
+}
+
+/* BETWEEN_SMALL_DEVICES_TABLET_UP */
+@media (min-width: 640px) {
+  .main {
+    font-size: 14px;
+  }
+}
+
+/* TABLET_PORTRAIT_UP */
+@media (min-width: 768px) {
+  .main {
+    font-size: 14.5px;
+  }
+}
+
+/* TABLET_LANDSCAPE_UP */
+@media (min-width: 1024px) {
+  .main {
+    font-size: 15px;
+  }
+}
+
+/* DESKTOP_UP */
+@media (min-width: 1200px) {
+  .main {
+    font-size: 16px;
+  }
 }
