@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
 
+  basePath: "/grid-therapy-next",
+  output: "export",  // <=== enables static exports
+
   // Development only. Next blocks cross-origin requests to dev resources
   // (/_next/*) by default, so loading the dev server from a phone on the LAN
   // via http://<computer-ip>:3000 gets the HTML but none of the JavaScript.
